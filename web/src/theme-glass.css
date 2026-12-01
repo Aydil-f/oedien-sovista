@@ -1,0 +1,387 @@
+/* Tema glass dengan palet asli Oedien Sovista (gelap, emas, burgundy) */
+/* Impor SETELAH index.css */
+:root {
+  --bg: #1e1a16;
+  --text: #f7f1e3;
+  --text-soft: rgba(247, 241, 227, 0.82);
+  --text-mute: rgba(247, 241, 227, 0.62);
+  --gold: #c9a227;
+  --glass: rgba(255, 255, 255, 0.08);
+  --glass-strong: rgba(255, 255, 255, 0.14);
+  --line: rgba(255, 255, 255, 0.18);
+}
+
+/* Latar sama dengan hero: gelap, cahaya emas kanan atas, burgundy kiri bawah */
+body {
+  color: var(--text);
+  background:
+    radial-gradient(circle at 90% 8%, rgba(201, 162, 39, 0.32), transparent 42%),
+    radial-gradient(circle at 5% 92%, rgba(120, 40, 60, 0.50), transparent 45%),
+    var(--bg);
+  background-attachment: fixed;
+}
+
+/* Semua latar terang menjadi transparan agar latar gelap terlihat */
+.bg-cream { background-color: transparent; }
+
+/* Navbar kaca */
+header {
+  background: rgba(30, 26, 22, 0.45);
+  border-bottom: 1px solid var(--line);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+}
+
+/* Kartu dan panel putih menjadi kaca */
+.card,
+.bg-white {
+  background-color: var(--glass);
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.30);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+}
+
+/* Teks gelap menjadi krem terang */
+[class*="text-ink"] { color: var(--text); }
+.text-ink-soft { color: var(--text-soft); }
+.text-ink-mute { color: var(--text-mute); }
+
+/* Ilustrasi bergaris gelap diberi alas terang tipis agar tetap terlihat */
+.card svg {
+  background: rgba(247, 244, 238, 0.92);
+  border-radius: 16px;
+}
+
+/* Tombol emas tetap emas, ditambah kilau kaca */
+.btn-gold {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 24px rgba(201, 162, 39, 0.25);
+}
+
+.btn-dark,
+.btn-ghost {
+  background-color: var(--glass);
+  border: 1px solid var(--line);
+  color: var(--text);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.btn-dark:hover,
+.btn-ghost:hover {
+  background-color: var(--glass-strong);
+  border-color: var(--gold);
+}
+
+/* Form */
+.input {
+  background-color: rgba(255, 255, 255, 0.07);
+  border-color: var(--line);
+  color: var(--text);
+}
+
+.input::placeholder { color: var(--text-mute); }
+.input:focus { border-color: var(--gold); }
+select.input option { background: var(--bg); color: var(--text); }
+
+/* ===== Header glass (gelap, selaras dengan halaman) ===== */
+.glass-header {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,0) 60%),
+    color-mix(in srgb, var(--bg) 62%, transparent);
+  -webkit-backdrop-filter: blur(20px) saturate(115%);
+  backdrop-filter: blur(20px) saturate(115%);
+  border-bottom: 1px solid color-mix(in srgb, var(--gold) 22%, transparent);
+  box-shadow: 0 10px 30px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.08);
+  color: var(--text);
+}
+
+/* Wadah menu: pil kaca gelap */
+.glass-nav {
+  padding: 5px;
+  border-radius: 999px;
+  background: rgba(0,0,0,.22);
+  border: 1px solid rgba(255,255,255,.10);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.glass-link {
+  color: var(--text);
+  opacity: .78;
+  border: 1px solid transparent;
+}
+.glass-link:hover { opacity: 1; background: rgba(255,255,255,.07); }
+
+/* Menu aktif: kaca keemasan */
+.glass-link.is-active {
+  opacity: 1;
+  color: #fff;
+  background: linear-gradient(135deg,
+    color-mix(in srgb, var(--gold) 55%, transparent),
+    color-mix(in srgb, var(--gold) 14%, transparent));
+  border-color: color-mix(in srgb, var(--gold) 70%, white 20%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.35);
+}
+
+/* Tombol di header (Masuk / nama pengguna): kaca */
+.glass-header .btn {
+  background: linear-gradient(135deg, rgba(255,255,255,.12), rgba(255,255,255,.03));
+  border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+  color: var(--text);
+}
+.glass-header .btn:hover {
+  background: linear-gradient(135deg, rgba(255,255,255,.30), rgba(255,255,255,.10));
+  border-color: var(--gold);
+}
+
+/* Badge di atas gambar paket: kaca gelap, teks terang */
+.glass-badge {
+  background: linear-gradient(135deg, rgba(20, 14, 8, .62), rgba(20, 14, 8, .42));
+  border: 1px solid rgba(255, 255, 255, .22);
+  color: #fff !important;
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
+  backdrop-filter: blur(10px) saturate(120%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 4px 12px rgba(0, 0, 0, .25);
+}
+.glass-badge.price { color: #f0d682 !important; }
+
+/* ===== Navigasi bawah mobile: pil kaca melayang ===== */
+.pill-nav {
+  position: fixed;
+  left: 50%;
+  bottom: calc(14px + var(--safe-b));
+  transform: translateX(-50%);
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100vw - 24px);
+  padding: 6px;
+  border-radius: 999px;
+  background: linear-gradient(135deg,
+    color-mix(in srgb, var(--bg) 72%, transparent),
+    color-mix(in srgb, var(--bg) 52%, transparent));
+  -webkit-backdrop-filter: blur(20px) saturate(115%);
+  backdrop-filter: blur(20px) saturate(115%);
+  border: 1px solid rgba(255, 255, 255, .18);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .12);
+}
+
+/* Menu tidak aktif: lingkaran, ikon saja */
+.pill-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  height: 46px;
+  min-width: 46px;
+  border-radius: 999px;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(255, 255, 255, .12);
+  transition: background .3s ease, padding .35s ease, border-color .3s ease;
+}
+.pill-item svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pill-label {
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-width .35s ease, opacity .25s ease;
+}
+
+/* Menu aktif: melebar, ikon di lingkaran emas, label di kanan */
+.pill-item.is-active {
+  gap: 8px;
+  padding: 0 16px 0 4px;
+  color: #fff;
+  background: linear-gradient(135deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, .07));
+  border-color: rgba(255, 255, 255, .38);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3);
+}
+.pill-item.is-active svg {
+  box-sizing: content-box;
+  padding: 8px;
+  border-radius: 50%;
+  stroke: #1b1408;
+  background: linear-gradient(135deg, var(--gold-light, #e9d58b), var(--gold));
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--gold) 50%, transparent);
+}
+.pill-item.is-active .pill-label {
+  max-width: 90px;
+  opacity: 1;
+}
+
+/* Navigasi pil hanya untuk mobile; di desktop menu ada di header */
+@media (min-width: 768px) {
+  .pill-nav {
+    display: none;
+  }
+}
+
+/* Nama brand di samping logo header */
+.brand-name {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: .02em;
+  white-space: nowrap;
+  color: var(--text);
+}
+.brand-name span {
+  color: var(--gold-light, #e9d58b);
+}
+
+/* Komitmen kepada Pelanggan: kaca keemasan, teks terang */
+.commit-list > * {
+  background: linear-gradient(135deg,
+    color-mix(in srgb, var(--gold) 20%, transparent),
+    rgba(255, 255, 255, .04)) !important;
+  border: 1px solid color-mix(in srgb, var(--gold) 38%, transparent);
+  color: var(--text) !important;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10);
+  transition: border-color .25s ease;
+}
+.commit-list > *:hover {
+  border-color: color-mix(in srgb, var(--gold) 65%, transparent);
+}
+
+/* ===== Chat (glass) — tempel di paling bawah theme-glass.css ===== */
+
+/* Bar tulis pesan */
+.chat-composer {
+  background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
+  -webkit-backdrop-filter: blur(18px) saturate(115%);
+  backdrop-filter: blur(18px) saturate(115%);
+  border-top: 1px solid rgba(255,255,255,.14);
+  box-shadow: 0 -8px 24px rgba(0,0,0,.3);
+}
+.chat-input {
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.18);
+  color: var(--text);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
+  outline: none;
+}
+.chat-input::placeholder { color: var(--text-mute); }
+.chat-input:focus { border-color: var(--gold); }
+
+.chat-attach {
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.16);
+  color: var(--gold-light, #e9d58b);
+  border-radius: 999px;
+}
+.chat-attach:hover { border-color: var(--gold); }
+
+.chat-send {
+  background: linear-gradient(135deg, var(--gold-light, #e9d58b), var(--gold));
+  color: #1b1408;
+  border: 1px solid color-mix(in srgb, var(--gold) 60%, white 20%);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--gold) 40%, transparent);
+  border-radius: 999px;
+}
+.chat-send:disabled { box-shadow: none; }
+
+/* Menu lampiran */
+.chat-menu {
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255,255,255,.16);
+  box-shadow: 0 12px 30px rgba(0,0,0,.45);
+  color: var(--text);
+}
+.chat-menu button:hover { background: rgba(255,255,255,.08); }
+
+/* Gelembung pesan: keluar (emas) dan masuk (kaca) */
+.chat-out {
+  background: linear-gradient(135deg, var(--gold-light, #e9d58b), var(--gold));
+  color: #1b1408;
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--gold) 30%, transparent);
+}
+.chat-in {
+  background: linear-gradient(135deg, rgba(255,255,255,.12), rgba(255,255,255,.05));
+  border: 1px solid rgba(255,255,255,.12);
+  color: var(--text);
+}
+.chat-sub { opacity: .7; }
+.chat-read { opacity: 1; }
+.chat-out .chat-link { background: rgba(27,20,8,.88); color: var(--gold-light, #e9d58b); }
+.chat-in .chat-link  { background: linear-gradient(135deg, var(--gold-light, #e9d58b), var(--gold)); color: #1b1408; }
+
+/* Label hari dan catatan */
+.chat-day {
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.10);
+  color: var(--text-mute);
+}
+.chat-note {
+  background: linear-gradient(135deg,
+    color-mix(in srgb, var(--gold) 18%, transparent), rgba(255,255,255,.04));
+  border: 1px solid color-mix(in srgb, var(--gold) 34%, transparent);
+  color: var(--text);
+}
+
+/* Header halaman chat dan banner pesanan */
+.chat-head {
+  background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.02));
+  border-bottom: 1px solid rgba(255,255,255,.12);
+}
+.chat-order {
+  background: color-mix(in srgb, var(--gold) 14%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--gold) 28%, transparent);
+  color: var(--text);
+}
+
+/* Bar tulis pesan: kapsul kaca (desktop dan mobile) */
+.chat-dock {
+  margin: 0 12px 12px;
+  padding: 8px !important;
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: 28px;
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .10);
+}
+.chat-dock .chat-menu { left: 8px; }
+
+/* ===== Desktop: panel kaca melayang di tengah ===== */
+@media (min-width: 768px) {
+  .chat-page {
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, .14);
+    border-radius: 28px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .02));
+    -webkit-backdrop-filter: blur(18px) saturate(115%);
+    backdrop-filter: blur(18px) saturate(115%);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .4), inset 0 1px 0 rgba(255, 255, 255, .10);
+  }
+  .chat-head { padding: 16px 20px; }
+  .chat-scroll { padding: 20px 24px; }
+}
+
+/* ===== Mobile ===== */
+@media (max-width: 767px) {
+  /* Tinggi halaman = layar dikurangi header situs (65px + area aman atas) */
+  .chat-page { height: calc(100dvh - 65px - var(--safe-t)); }
+  /* Jarak ke pil navigasi di bawahnya: 14px + 60px tinggi + 12px jarak */
+  .chat-dock { margin-bottom: calc(86px + var(--safe-b)); }
+}
