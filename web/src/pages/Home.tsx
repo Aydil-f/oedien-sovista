@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { PackageCard, PackageSkeletons, ErrorBox, TentArt, Logo, useFetch } from '../ui';
+import { PackageCard, PackageSkeletons, ErrorBox, TentArt, useFetch } from '../ui';
 import type { Pkg } from '../types';
 
 const highlights = [
@@ -16,20 +16,25 @@ export default function Home() {
   return (
     <>
       <section className="relative text-cream">
-  <div className="pointer-events-none absolute -right-24 -top-24 -z-10 h-80 w-80 rounded-full bg-gold/25 blur-3xl" />
-  <div className="pointer-events-none absolute -bottom-24 -left-16 -z-10 h-72 w-72 rounded-full bg-rose/30 blur-3xl" />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-4 py-12 md:grid-cols-2 md:py-20">
+        <div className="relative mx-auto grid max-w-6xl items-center gap-6 px-4 py-10 md:grid-cols-2 md:gap-10 md:py-20">
           <div className="space-y-5">
-            <Logo className="h-12" dark />
-            <h1 className="text-4xl font-bold leading-tight md:text-5xl">Wujudkan Pernikahan Impianmu <span className="text-gold-light">Bersama Kami</span></h1>
-            <p className="text-cream/80">Sewa tenda pernikahan elegan, modern, dan siap membuat hari spesialmu semakin berkesan.</p>
+            <h1 className="text-4xl font-bold leading-tight md:text-5xl lg:text-6xl">
+              Wujudkan Pernikahan Impianmu <span className="text-gold-light">Bersama Kami</span>
+            </h1>
+            <p className="max-w-lg text-cream/80">
+              Sewa tenda pernikahan elegan, modern, dan siap membuat hari spesialmu semakin berkesan.
+            </p>
             <div className="flex flex-wrap gap-3">
               <Link to="/paket" className="btn btn-gold">Lihat Paket Tenda</Link>
               <Link to="/booking" className="btn border border-cream/30 text-cream hover:bg-white/10">Pesan Sekarang</Link>
             </div>
-            {from > 0 && <p className="text-sm text-cream/60">Mulai dari <b className="text-gold-light">Rp {from.toLocaleString('id-ID')}</b></p>}
+            {from > 0 && (
+              <p className="text-sm text-cream/60">
+                Mulai dari <b className="text-gold-light">Rp {from.toLocaleString('id-ID')}</b>
+              </p>
+            )}
           </div>
-          <TentArt className="mx-auto w-full max-w-md drop-shadow-2xl" />
+          <TentArt className="mx-auto w-full max-w-xs drop-shadow-2xl sm:max-w-sm md:max-w-md" />
         </div>
       </section>
 

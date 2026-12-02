@@ -1,7 +1,7 @@
 /* Tema glass dengan palet asli Oedien Sovista (gelap, emas, burgundy) */
 /* Impor SETELAH index.css */
 :root {
-  --bg: #1e1a16;
+  --bg: #121212;
   --text: #f7f1e3;
   --text-soft: rgba(247, 241, 227, 0.82);
   --text-mute: rgba(247, 241, 227, 0.62);
@@ -12,13 +12,33 @@
 }
 
 /* Latar sama dengan hero: gelap, cahaya emas kanan atas, burgundy kiri bawah */
+/* Latar: hitam netral, cahaya emas kanan atas, cokelat redup kiri bawah */
 body {
   color: var(--text);
   background:
-    radial-gradient(circle at 90% 8%, rgba(201, 162, 39, 0.32), transparent 42%),
-    radial-gradient(circle at 5% 92%, rgba(120, 40, 60, 0.50), transparent 45%),
+    radial-gradient(ellipse 55% 45% at 85% 8%, rgba(201, 162, 39, 0.26), transparent 70%),
+    radial-gradient(ellipse 45% 40% at 3% 100%, rgba(120, 75, 35, 0.30), transparent 70%),
     var(--bg);
   background-attachment: fixed;
+}
+
+/* Garis grid tipis */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Konten di atas grid */
+#root {
+  position: relative;
+  z-index: 1;
 }
 
 /* Semua latar terang menjadi transparan agar latar gelap terlihat */
@@ -385,3 +405,114 @@ select.input option { background: var(--bg); color: var(--text); }
   /* Jarak ke pil navigasi di bawahnya: 14px + 60px tinggi + 12px jarak */
   .chat-dock { margin-bottom: calc(86px + var(--safe-b)); }
 }
+
+/* ===== Admin ===== */
+
+/* Sidebar desktop: garis emas di sisi kanan, bukan bawah */
+@media (min-width: 768px) {
+  .admin-aside {
+    border-bottom: none;
+    border-right: 1px solid color-mix(in srgb, var(--gold) 22%, transparent);
+  }
+}
+
+/* Hover baris tabel dan daftar: sebelumnya krem terang */
+.hover\:bg-cream:hover { background-color: rgba(255, 255, 255, 0.07); }
+
+/* Penanda tanggal kalender dan placeholder: kaca keemasan, teks terang */
+.bg-gold-soft {
+  background-color: color-mix(in srgb, var(--gold) 20%, transparent);
+}
+.text-gold-dark { color: var(--gold-light, #e9d58b); }
+
+/* Garis pemisah tabel dan panel */
+[class*="divide-ink"] > :not([hidden]) ~ :not([hidden]) { border-color: var(--line); }
+[class*="border-ink"] { border-color: var(--line); }
+
+/* Navigasi pil admin: 7 menu, jadi bisa digeser ke samping */
+.admin-pill {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.admin-pill::-webkit-scrollbar { display: none; }
+.admin-pill .pill-item.is-active .pill-label { max-width: 110px; }
+
+/* ===== Modal (popup tambah/edit) ===== */
+
+/* Lapisan gelap di belakang popup */
+.fixed.inset-0 {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.fixed.inset-0[class*="bg-"] {
+  background-color: rgba(0, 0, 0, 0.72);
+}
+
+/* Panel popup: hampir solid, tetap bernuansa emas */
+.fixed.inset-0 > .bg-white {
+  background:
+    linear-gradient(180deg, rgba(201, 162, 39, 0.08), rgba(201, 162, 39, 0) 40%),
+    #1a1815;
+  border: 1px solid color-mix(in srgb, var(--gold) 28%, transparent);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Kolom isian di dalam popup: sedikit lebih terang dari panel */
+.fixed.inset-0 .input {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+/* ===== Kolom pencarian (kaca, seperti tombol header) ===== */
+.search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  height: 46px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, .10), rgba(255, 255, 255, .03));
+  border: 1px solid color-mix(in srgb, var(--gold) 35%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transition: border-color .25s ease, box-shadow .25s ease;
+}
+.search-box:focus-within {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 22%, transparent);
+}
+.search-box svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: var(--gold-light, #e9d58b);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.search-box input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: var(--text);
+  font-size: 14px;
+}
+.search-box input::placeholder { color: var(--text-mute); }
+/* Hilangkan tombol silang bawaan browser, kita pakai milik sendiri */
+.search-box input::-webkit-search-cancel-button { -webkit-appearance: none; }
+.search-box button {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-size: 11px;
+  line-height: 1;
+  color: var(--text);
+  background: rgba(255, 255, 255, .12);
+}
+.search-box button:hover { background: rgba(255, 255, 255, .22); }

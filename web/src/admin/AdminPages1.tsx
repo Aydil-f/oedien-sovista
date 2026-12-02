@@ -32,7 +32,7 @@ export function Dashboard() {
             {Array.from({ length: offset }).map((_, i) => <div key={'e' + i} />)}
             {Array.from({ length: days }, (_, i) => i + 1).map((d) => {
               const ev = byDay[d];
-              return <div key={d} title={ev?.map((e) => `${e.customer_name} — ${e.package_name}`).join('\n')} className={cn('min-h-[3.5rem] rounded-xl p-1 text-left', ev ? 'bg-gold-soft ring-1 ring-gold' : 'bg-cream')}>
+              return <div key={d} title={ev?.map((e) => `${e.customer_name} — ${e.package_name}`).join('\n')} className={cn('min-h-[3.5rem] rounded-xl p-1 text-left', ev ? 'bg-gold-soft ring-1 ring-gold' : 'bg-white/[0.04]')}>
                 <span className="font-semibold">{d}</span>{ev?.map((e) => <p key={e.id} className="truncate text-[10px] font-semibold text-gold-dark">{e.customer_name}</p>)}</div>;
             })}
           </div>)}
@@ -48,15 +48,33 @@ export function AdminPackages() {
   const { toast } = useLive();
   const { data, error, loading, reload } = useFetch<{ packages: Pkg[] }>('/admin/packages');
   const [editing, setEditing] = useState<Pkg | 'new' | null>(null);
+  const [q, setQ] = useState('');
   const del = async (p: Pkg) => {
     if (!confirm(`Hapus paket "${p.name}"?`)) return;
     try { await api('DELETE', `/admin/packages/${p.id}`); toast('Paket dihapus.'); reload(); } catch (e: any) { toast(e.message, 'err'); }
   };
+  const keyword = q.trim().toLowerCase();
+  const list = useMemo(() => {
+    const all = data?.packages || [];
+    if (!keyword) return all;
+    return all.filter((p) => `${p.name} ${p.category} ${p.description || ''}`.toLowerCase().includes(keyword));
+  }, [data, keyword]);
   return (
     <div className="space-y-5">
-      <div className="flex items-center justify-between"><h1 className="text-3xl font-bold">Kelola Paket</h1><button className="btn btn-gold" onClick={() => setEditing('new')}>＋ Tambah Paket</button></div>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-3xl font-bold">Kelola Paket</h1>
+        <div className="flex w-full items-center gap-3 md:w-auto">
+          <div className="search-box flex-1 md:w-72 md:flex-none">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4" /></svg>
+            <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Cari paket…" aria-label="Cari paket" />
+            {q && <button type="button" aria-label="Hapus pencarian" onClick={() => setQ('')}>✕</button>}
+          </div>
+          <button className="btn btn-gold shrink-0" onClick={() => setEditing('new')}>＋ Tambah Paket</button>
+        </div>
+      </div>
       {loading ? <Spinner /> : error ? <ErrorBox message={error} onRetry={reload} /> : !data?.packages.length ? <Empty title="Belum ada paket" /> :
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">{data.packages.map((p) => (
+        !list.length ? <Empty title="Paket tidak ditemukan" hint={`Tidak ada hasil untuk "${q}".`} /> :
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">{list.map((p) => (
           <div key={p.id} className="card overflow-hidden">
             <div className="aspect-video bg-gold-soft">{p.cover && <img src={fileUrl(p.cover)} alt="" className="h-full w-full object-cover" />}</div>
             <div className="space-y-2 p-4">

@@ -142,7 +142,7 @@ export function AdminMessages() {
   return (
     <div className="space-y-4">
       <h1 className={cn('text-3xl font-bold', !!sel && 'hidden md:block')}>Pesan Masuk</h1>
-      <div className="card grid h-[calc(100dvh-220px)] min-h-[420px] overflow-hidden md:h-[calc(100dvh-150px)] md:grid-cols-[320px_1fr]">
+      <div className="card grid h-[calc(100dvh-220px)] min-h-[420px] overflow-hidden md:h-[calc(100dvh-240px)] md:grid-cols-[320px_1fr]">
         <div className={cn('overflow-y-auto border-ink/10 md:border-r', !!sel && 'hidden md:block')}>
           {loading ? <Spinner /> : error ? <ErrorBox message={error} onRetry={reload} /> : !data?.chats.length ? <Empty title="Belum ada percakapan" hint="Pesan dari customer akan muncul di sini." /> :
             data.chats.map((c) => (
