@@ -69,7 +69,7 @@ export function AdminPackages() {
             <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Cari paket…" aria-label="Cari paket" />
             {q && <button type="button" aria-label="Hapus pencarian" onClick={() => setQ('')}>✕</button>}
           </div>
-          <button className="btn btn-gold shrink-0" onClick={() => setEditing('new')}>＋ Tambah Paket</button>
+          <button className="btn btn-gold shrink-0" onClick={() => setEditing('new')}>＋ Tambah<span className="hidden sm:inline">&nbsp;Paket</span></button>
         </div>
       </div>
       {loading ? <Spinner /> : error ? <ErrorBox message={error} onRetry={reload} /> : !data?.packages.length ? <Empty title="Belum ada paket" /> :
@@ -160,21 +160,46 @@ export function AdminNews() {
   const { toast } = useLive();
   const { data, error, loading, reload } = useFetch<{ news: News[] }>('/admin/news');
   const [editing, setEditing] = useState<News | 'new' | null>(null);
+  const [q, setQ] = useState('');
   const del = async (n: News) => { if (!confirm(`Hapus berita "${n.title}"?`)) return; try { await api('DELETE', `/admin/news/${n.id}`); toast('Berita dihapus.'); reload(); } catch (e: any) { toast(e.message, 'err'); } };
+  const keyword = q.trim().toLowerCase();
+  const list = useMemo(() => {
+    const all = data?.news || [];
+    if (!keyword) return all;
+    return all.filter((n) => `${n.title} ${n.summary || ''} ${n.content || ''}`.toLowerCase().includes(keyword));
+  }, [data, keyword]);
   return (
     <div className="space-y-5">
-      <div className="flex items-center justify-between"><h1 className="text-3xl font-bold">Kelola Berita</h1><button className="btn btn-gold" onClick={() => setEditing('new')}>＋ Tambah Berita</button></div>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-3xl font-bold">Kelola Berita</h1>
+        <div className="flex w-full items-center gap-3 md:w-auto">
+          <div className="search-box flex-1 md:w-72 md:flex-none">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4" /></svg>
+            <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Cari berita…" aria-label="Cari berita" />
+            {q && <button type="button" aria-label="Hapus pencarian" onClick={() => setQ('')}>✕</button>}
+          </div>
+          <button className="btn btn-gold shrink-0" onClick={() => setEditing('new')}>＋ Tambah<span className="hidden sm:inline">&nbsp;Berita</span></button>
+        </div>
+      </div>
       {loading ? <Spinner /> : error ? <ErrorBox message={error} onRetry={reload} /> : !data?.news.length ? <Empty title="Belum ada berita" /> :
-        <div className="card divide-y divide-ink/10">{data.news.map((n) => (
-          <div key={n.id} className="flex items-center gap-4 p-4">
-            <div className="h-14 w-20 shrink-0 overflow-hidden rounded-xl bg-gold-soft">{n.thumbnail && <img src={fileUrl(n.thumbnail)} alt="" className="h-full w-full object-cover" />}</div>
-            <div className="min-w-0 flex-1"><p className="truncate font-bold">{n.title}</p><p className="text-xs text-ink-mute">{fmtDate(n.published_at)}{new Date(n.published_at) > new Date() && ' · Terjadwal'}</p></div>
-            <button className="btn btn-ghost !py-2" onClick={() => setEditing(n)}>Edit</button><button className="btn btn-danger !py-2" onClick={() => del(n)}>Hapus</button>
-          </div>))}</div>}
+        !list.length ? <Empty title="Berita tidak ditemukan" hint={`Tidak ada hasil untuk "${q}".`} /> :
+        <div className="card divide-y divide-ink/10">{list.map((n) => (
+          <div key={n.id} className="flex flex-wrap items-center gap-3 p-4 sm:flex-nowrap sm:gap-4">
+  <div className="h-14 w-20 shrink-0 overflow-hidden rounded-xl bg-gold-soft">{n.thumbnail && <img src={fileUrl(n.thumbnail)} alt="" className="h-full w-full object-cover" />}</div>
+  <div className="min-w-0 flex-1">
+    <p className="line-clamp-2 font-bold sm:truncate">{n.title}</p>
+    <p className="text-xs text-ink-mute">{fmtDate(n.published_at)}{new Date(n.published_at) > new Date() && ' · Terjadwal'}</p>
+  </div>
+  <div className="flex w-full gap-2 sm:w-auto">
+    <button className="btn btn-ghost flex-1 !py-2 sm:flex-none" onClick={() => setEditing(n)}>Edit</button>
+    <button className="btn btn-danger flex-1 !py-2 sm:flex-none" onClick={() => del(n)}>Hapus</button>
+  </div>
+</div>))}</div>}
       {editing && <NewsForm item={editing === 'new' ? null : editing} onClose={() => setEditing(null)} onSaved={() => { setEditing(null); reload(); }} />}
     </div>
   );
 }
+
 function NewsForm({ item, onClose, onSaved }: { item: News | null; onClose: () => void; onSaved: () => void }) {
   const { toast } = useLive();
   const [f, setF] = useState({ title: item?.title || '', summary: item?.summary || '', content: item?.content || '', published_at: item ? item.published_at.slice(0, 16) : '' });

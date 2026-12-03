@@ -40,8 +40,11 @@ export default function AdminLayout() {
   }, [socket, refresh]);
   // Navigasi pil mobile: geser otomatis agar menu aktif terlihat
   useEffect(() => {
+  const t = setTimeout(() => {
     document.querySelector('.admin-pill .is-active')?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
-  }, [loc.pathname]);
+  }, 380);
+  return () => clearTimeout(t);
+}, [loc.pathname]);
 
   if (loading) return <Spinner />;
   if (!user) return <Navigate to="/masuk?next=/admin" replace />;

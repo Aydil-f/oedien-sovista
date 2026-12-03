@@ -516,3 +516,10 @@ select.input option { background: var(--bg); color: var(--text); }
   background: rgba(255, 255, 255, .12);
 }
 .search-box button:hover { background: rgba(255, 255, 255, .22); }
+
+/* Navigasi pil admin: ruang di ujung agar label menu aktif tidak terpotong */
+.admin-pill {
+  justify-content: flex-start;
+  padding-right: 10px;
+  scroll-padding-inline: 16px;
+}
