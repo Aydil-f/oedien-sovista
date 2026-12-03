@@ -69,7 +69,7 @@ export function AdminPackages() {
             <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Cari paket…" aria-label="Cari paket" />
             {q && <button type="button" aria-label="Hapus pencarian" onClick={() => setQ('')}>✕</button>}
           </div>
-          <button className="btn btn-gold shrink-0" onClick={() => setEditing('new')}>＋ Tambah<span className="hidden sm:inline">&nbsp;Paket</span></button>
+          <button className="btn btn-gold shrink-0" onClick={() => setEditing('new')}>＋ Tambah</button>
         </div>
       </div>
       {loading ? <Spinner /> : error ? <ErrorBox message={error} onRetry={reload} /> : !data?.packages.length ? <Empty title="Belum ada paket" /> :
@@ -178,7 +178,7 @@ export function AdminNews() {
             <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Cari berita…" aria-label="Cari berita" />
             {q && <button type="button" aria-label="Hapus pencarian" onClick={() => setQ('')}>✕</button>}
           </div>
-          <button className="btn btn-gold shrink-0" onClick={() => setEditing('new')}>＋ Tambah<span className="hidden sm:inline">&nbsp;Berita</span></button>
+          <button className="btn btn-gold shrink-0" onClick={() => setEditing('new')}>＋ Tambah</button>
         </div>
       </div>
       {loading ? <Spinner /> : error ? <ErrorBox message={error} onRetry={reload} /> : !data?.news.length ? <Empty title="Belum ada berita" /> :
